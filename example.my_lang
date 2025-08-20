@@ -1,0 +1,141 @@
+fun logic_test() {
+    const x = 1;
+    const y = 2;
+
+    var a = true;
+    var b = false;
+
+    $ comparison operators
+    if (x > y) {
+        print("x > y ");
+    }
+    elif (y > x) {
+        print("x < y ");
+    }
+    else {
+        print("x == y ");
+    }
+
+    $ and or operators
+    if (x > y or (x < y or x == y)) {
+        print("or works ");
+    }
+    if (x > 0 and !(y > 0 and !(x != y))) {
+        print("and works ");
+    }
+
+    $ xor
+    if (x xor y) {
+        print("xor works ");
+    }
+
+    $ first de morgan law
+    if (!(a or b) == (!a and !b)) {
+        print("logic works ");
+    }
+
+}
+
+fun for_loop(const stop) {
+    for (var i = 0 : 10 : 2) {
+        print("iter num: " @ i, " ");
+    }
+}
+
+fun while_loop(const stop) {
+    var i = 0;
+    while (i < 5) {
+        print("iter num: " @ i, " ");
+        i = i + 1;
+    }
+}
+
+fun build_in_functions() {
+    $ input, print, type
+    var x = 1;
+    var y = &x;     $ operator kopiowania
+    var z = x;
+    x = x + 1
+    var text = "x=: " @ x @ " y=" @ y @ " z=" @ z;
+    print(text, " ");
+    print(type(x), " ");
+}
+
+fun increment_num(var num) {
+    num = num + 1;
+}
+
+fun double_num(var num) {
+    num = num * 2;
+    return num;
+}
+
+fun passing_args() {
+    var x = 1;
+
+    $ default by reference
+    print(x, " ");
+    increment_num(x);
+    print(x, " ");
+
+    $ by value
+    var y = double_num(&x);
+    print(x, " ");
+    print(y, " ");
+}
+
+fun numeric_types_operations() {
+    const a = 10;
+    const b = 0.5;
+    var x = 1;
+
+    print("x + a = " @ x + a, " ");
+    print("x - a = " @ x - a, " ");
+
+    $ int to float
+    print("x + b = ", x + b, " ");
+    print("a / b = ", a / b, " ");
+
+    $ operators priorities
+    print("x + a * b = " @ x + a * b, " ");
+    print("(x + a) * b = " @ (x + a) * b, " ");
+
+    x = (x + "2") / 3;
+    print(x, " ");
+}
+
+fun calculate_fib_recursive(const num) {
+    if (num == 0 or num == 1) {
+        return num;
+    }
+    return calculate_fib_recursive(num - 1) + calculate_fib_recursive(num - 2);
+}
+
+fun pattern_matching() {
+    var value = "RKS pany";
+    match (value) {
+        case (type(#) == int) {
+            print(x, " is int ");
+        }
+        case (type(#) == float) {
+            print(x, " is float ");
+        }
+        case (# == "RKS pany") {
+            print("Na wieki wieków huwdu ");
+        }
+        default {
+            print("Unknown ");
+        }
+    }
+}
+
+fun main() {
+    logic_test();
+    for_loop(5);
+    while_loop(7);
+    passing_args();
+    numeric_types_operations();
+    print(calculate_fib_recursive(10), " ");
+    pattern_matching();
+    build_in_functions();
+}
